@@ -1,11 +1,6 @@
 # Terraform on GCP — Learning Hub
 
-[![Terraform CI](https://github.com/amfooladgar/Terraform-on-GCP/actions/workflows/terraform-ci.yml/badge.svg)](https://github.com/amfooladgar/Terraform-on-GCP/actions/workflows/terraform-ci.yml)
-
-> Replace `<your-github-username>/<your-repo-name>` above (and only there) once this repo
-> is pushed to GitHub — the badge and its link both need the real slug to resolve. The
-> workflow itself (`.github/workflows/terraform-ci.yml`) needs no changes; it starts
-> running automatically on the first push to `main`.
+[![Terraform CI](https://github.com/amfooladgar/terraform_on_GCP/actions/workflows/terraform-ci.yml/badge.svg)](https://github.com/amfooladgar/terraform_on_GCP/actions/workflows/terraform-ci.yml)
 
 A self-contained way to learn Terraform on Google Cloud by studying **one real,
 fully-annotated deployment** — a GKE cluster + Artifact Registry — and working outward
