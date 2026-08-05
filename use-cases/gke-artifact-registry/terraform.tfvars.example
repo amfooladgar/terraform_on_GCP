@@ -1,0 +1,10 @@
+# Copy this file to terraform.tfvars (which is gitignored — see ../../.gitignore)
+# and fill in your real values. Only override what needs to change from the
+# placeholder defaults in variables.tf; anything you omit keeps its default.
+
+project_id   = "your-real-gcp-project-id"          # required: real GCP project, must already exist
+state_bucket = "your-real-gcp-project-id-tf-state" # required: must be globally unique across all of GCS
+region       = "us-east1"                          # optional: any GCP region with GKE + Artifact Registry available
+cluster_name = "learning-hub-gke-cluster"           # optional
+machine_type = "e2-standard-2"                      # optional
+preemptible  = true                                 # optional: set false for non-interruptible workloads

@@ -1,0 +1,84 @@
+# Terraform CI: format + validate for every self-contained root module in this repo
+# (the use case and each of the 6 templates). This is a quality gate, not a
+# deployment — it never runs `plan`/`apply` and never touches real GCP
+# infrastructure, so it needs no real GCP credentials or secrets configured
+# in this repo's GitHub Actions settings.
+#
+# See docs/tutorial/07-terraform-workflow.md for what fmt/validate actually do.
+name: Terraform CI
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "**.tf"
+      - ".github/workflows/terraform-ci.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "**.tf"
+      - ".github/workflows/terraform-ci.yml"
+  workflow_dispatch:
+
+jobs:
+  fmt-and-validate:
+    name: fmt & validate (${{ matrix.dir }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        dir:
+          - use-cases/gke-artifact-registry
+          - templates/gcp-vpc-network
+          - templates/gcp-cloud-run
+          - templates/gcp-cloud-sql
+          - templates/gcp-iam-service-account
+          - templates/gcp-cloud-functions
+          - templates/gcp-gke-full-stack
+    defaults:
+      run:
+        working-directory: ${{ matrix.dir }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_wrapper: false
+
+      - name: terraform fmt -check
+        run: terraform fmt -check -diff
+
+      # use-cases/gke-artifact-registry/main.tf's provider block references a
+      # credentials file ("account.json") that is deliberately gitignored —
+      # see that directory's README. `terraform validate` still needs
+      # *something* parseable at that path to get past provider
+      # initialization, even though validate never contacts GCP. This writes
+      # a throwaway, entirely fake key (not a real credential, never used to
+      # authenticate anywhere) that only exists for the life of this CI job.
+      - name: Write placeholder credentials (validate-only, not a real secret)
+        if: matrix.dir == 'use-cases/gke-artifact-registry'
+        run: |
+          cat > account.json <<'EOF'
+          {
+            "type": "service_account",
+            "project_id": "ci-validate-only",
+            "private_key_id": "placeholder",
+            "private_key": "-----BEGIN PRIVATE KEY-----\nMIIBVgIBADANBgkqhkiG9w0BAQEFAASCAT8wggE7AgEAAkEAvfake\n-----END PRIVATE KEY-----\n",
+            "client_email": "placeholder@ci-validate-only.iam.gserviceaccount.com",
+            "client_id": "000000000000000000000",
+            "auth_uri": "https://accounts.google.com/o/oauth2/auth",
+            "token_uri": "https://oauth2.googleapis.com/token"
+          }
+          EOF
+
+      # -backend=false: this repo's real backend points at a real GCS bucket
+      # this CI job has no credentials for, and shouldn't need any — fmt and
+      # validate only check the config's own internal consistency, never
+      # real infrastructure state. See docs/tutorial/07-terraform-workflow.md.
+      - name: terraform init (no backend)
+        run: terraform init -backend=false -input=false
+
+      - name: terraform validate
+        run: terraform validate
