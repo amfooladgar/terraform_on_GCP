@@ -1,6 +1,6 @@
 # Terraform on GCP — Learning Hub
 
-[![Terraform CI](https://github.com/<your-github-username>/<your-repo-name>/actions/workflows/terraform-ci.yml/badge.svg)](https://github.com/<your-github-username>/<your-repo-name>/actions/workflows/terraform-ci.yml)
+[![Terraform CI](https://github.com/amfooladgar/Terraform-on-GCP/actions/workflows/terraform-ci.yml/badge.svg)](https://github.com/amfooladgar/Terraform-on-GCP/actions/workflows/terraform-ci.yml)
 
 > Replace `<your-github-username>/<your-repo-name>` above (and only there) once this repo
 > is pushed to GitHub — the badge and its link both need the real slug to resolve. The
