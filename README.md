@@ -30,6 +30,7 @@ instead — the tutorials assume no prior knowledge and build up to the full use
 | Path | What it is |
 | --- | --- |
 | [`use-cases/gke-artifact-registry/`](./use-cases/gke-artifact-registry/) | The canonical, fully-commented Terraform config (GKE + Artifact Registry + remote state). Everything else in this repo refers back to it. |
+| [`docs/interactive-lab.md`](./docs/interactive-lab.md) | **Interactive Lab:** 18 tasks with hints and solutions covering getting started, containerizing applications, setting up IAM, GKE, GCS, and Cloud Run. |
 | [`examples/this-repo-explained.md`](./examples/this-repo-explained.md) | A line-by-line annotated walkthrough of that use case, for a deeper read than the inline comments alone. |
 
 ### 📖 Tutorials — learn by reading real code
@@ -94,6 +95,7 @@ Six self-contained, `terraform validate`-clean starter modules under
 ├── use-cases/
 │   └── gke-artifact-registry/       ← the canonical annotated use case + real, working config
 ├── docs/
+│   ├── interactive-lab.md           ← interactive lab (18 tasks)
 │   ├── tutorial/                    ← 7 modules
 │   ├── cheatsheets/                 ← 5 references
 │   └── interview-prep/              ← 55 Q&A across 4 files

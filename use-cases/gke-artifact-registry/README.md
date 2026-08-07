@@ -69,6 +69,7 @@ Full command-by-command walkthrough: [`docs/tutorial/07-terraform-workflow.md`](
 
 ## Related docs
 
+- **Interactive Lab**: [`docs/interactive-lab.md`](../../docs/interactive-lab.md) — 18 tasks with hints and solutions covering getting started, containerizing applications, setting up IAM, GKE, GCS, and Cloud Run.
 - Tutorials: [`docs/tutorial/`](../../docs/tutorial/) — 7 modules, each walks through part of this code
 - Cheat sheets: [`docs/cheatsheets/`](../../docs/cheatsheets/)
 - Interview prep: [`docs/interview-prep/`](../../docs/interview-prep/)
