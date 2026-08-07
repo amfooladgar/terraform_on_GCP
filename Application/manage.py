@@ -14,7 +14,7 @@ def run_server(port):
             <!DOCTYPE html>
             <html>
             <head>
-                <title>Educative Courses</title>
+                <title>Courses</title>
                 <style>
                     body { font-family: sans-serif; background: #f4f6f9; color: #333; padding: 20px; }
                     h1 { color: #0284c7; }

@@ -41,7 +41,7 @@ You can stop the server by pressing `Ctrl + C`.
 ---
 
 ### Task 1: Containerize the Application
-In this task, you’ll prepare a Docker image for the web application that will be deployed on Cloud Run by the end of this project. A sample Django application that comprises a list of courses on Educative is already present in the `Application/` directory, along with the associated `Dockerfile` file.
+In this task, you’ll prepare a Docker image for the web application that will be deployed on Cloud Run by the end of this project. A sample Django application that comprises a list of courses is already present in the `Application/` directory, along with the associated `Dockerfile` file.
 
 To complete this task, perform the following steps:
 1. Log in to your Docker Hub using the CLI command.
