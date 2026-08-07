@@ -2,7 +2,7 @@
 
 Welcome to the interactive lab! In this lab, you will learn how to define, provision, manage, and destroy infrastructure resources on Google Cloud Platform (GCP) using HashiCorp Terraform. You will containerize a Django application, push it to GCP's Artifact Registry, set up a Google Kubernetes Engine (GKE) cluster, and deploy the application to Google Cloud Run using infrastructure as code (IaC).
 
-All files to be edited are located in your `/usercode/` directory.
+All files to be edited are located in your project root directory.
 
 ---
 
@@ -11,7 +11,7 @@ All files to be edited are located in your `/usercode/` directory.
 ### Task 0: Get Started
 Terraform is an open-source infrastructure as code (IaC) tool developed by HashiCorp. It’s designed to help users define, provision, and manage infrastructure resources and services in a declarative and efficient manner. Terraform enables version control, collaboration, and documentation of infrastructure changes, making it easier to track and manage infrastructure configurations over time.
 
-In this project, you’ll create a simple infrastructure on GCP, including a state bucket, clusters, and nodes. You’ll also push a Docker image to the Artifact Registry and will deploy a simple application on Google Cloud Run using Terraform. To achieve this, you’ll write scripts in Terraform files that are already created for you as `.tf` files in the `/usercode/` directory of this project. For your ease, the application to be deployed on Cloud Run is also available in the `/usercode/Application/` directory.
+In this project, you’ll create a simple infrastructure on GCP, including a state bucket, clusters, and nodes. You’ll also push a Docker image to the Artifact Registry and will deploy a simple application on Google Cloud Run using Terraform. To achieve this, you’ll write scripts in Terraform files that are already created for you as `.tf` files in the root directory of this project. For your ease, the application to be deployed on Cloud Run is also available in the `Application/` directory.
 
 To complete this project, you’ll execute the commands in the terminal, where all the utilities are already installed.
 
@@ -24,7 +24,7 @@ Note: You can open the terminal in two ways:
 <details>
 <summary>💡 Hint</summary>
 
-Change directory to `/usercode/Application` and use Python to start the server on port `8080` bound to all interfaces (`0.0.0.0`).
+Change directory to `Application` and use Python to start the server on port `8080` bound to all interfaces (`0.0.0.0`).
 </details>
 
 <details>
@@ -32,7 +32,7 @@ Change directory to `/usercode/Application` and use Python to start the server o
 
 Run the following commands in the terminal:
 ```bash
-cd /usercode/Application
+cd Application
 python3 manage.py runserver 0.0.0.0:8080
 ```
 You can stop the server by pressing `Ctrl + C`.
@@ -41,11 +41,11 @@ You can stop the server by pressing `Ctrl + C`.
 ---
 
 ### Task 1: Containerize the Application
-In this task, you’ll prepare a Docker image for the web application that will be deployed on Cloud Run by the end of this project. A sample Django application that comprises a list of courses on Educative is already present in the `/usercode/Application/` directory, along with the associated `Dockerfile` file.
+In this task, you’ll prepare a Docker image for the web application that will be deployed on Cloud Run by the end of this project. A sample Django application that comprises a list of courses on Educative is already present in the `Application/` directory, along with the associated `Dockerfile` file.
 
 To complete this task, perform the following steps:
 1. Log in to your Docker Hub using the CLI command.
-2. Build the Docker image using the `Dockerfile` file available in the `/usercode/Application/` directory.
+2. Build the Docker image using the `Dockerfile` file available in the `Application/` directory.
 3. Push the image to your Docker Hub repository.
 
 <details>
@@ -63,7 +63,7 @@ Run the following commands in the terminal, substituting `<your_docker_username>
 docker login
 
 # 2. Build the Docker image
-docker build -t <your_docker_username>/django-app:latest /usercode/Application
+docker build -t <your_docker_username>/django-app:latest Application
 
 # 3. Push the image to your repository
 docker push <your_docker_username>/django-app:latest
@@ -118,7 +118,7 @@ To do this, perform the following tasks:
 <details>
 <summary>💡 Hint</summary>
 
-Use `gcloud iam service-accounts keys create` to generate the key file (save it as `credentials.json` or `account.json` inside `/usercode/`). Then use `gcloud projects add-iam-policy-binding` to grant the service account `roles/owner` or specific roles (e.g. Editor + Storage/GKE roles) on the project.
+Use `gcloud iam service-accounts keys create` to generate the key file (save it as `credentials.json` or `account.json` inside your project root directory). Then use `gcloud projects add-iam-policy-binding` to grant the service account `roles/owner` or specific roles (e.g. Editor + Storage/GKE roles) on the project.
 </details>
 
 <details>
@@ -127,7 +127,7 @@ Use `gcloud iam service-accounts keys create` to generate the key file (save it 
 Run the following commands in the terminal:
 ```bash
 # 1. Generate the JSON private key and save it as credentials.json
-gcloud iam service-accounts keys create /usercode/credentials.json \
+gcloud iam service-accounts keys create credentials.json \
   --iam-account=terraform-sa@my-terraform-gcp-project.iam.gserviceaccount.com \
   --project=my-terraform-gcp-project
 
@@ -145,9 +145,9 @@ gcloud projects add-iam-policy-binding my-terraform-gcp-project \
 ### Task 4: Configure Variables for Terraform
 Terraform uses input variables to make configurations reusable and environment-aware. These variables are typically defined in a `variables.tf` file and referenced across Terraform files using the `var` keyword.
 
-In this task, you will define all project-wide variables in the pre-created `/usercode/variables.tf` file. Each variable should include a name, type, and default value. These variables will be used by other Terraform files later in the project.
+In this task, you will define all project-wide variables in the pre-created `variables.tf` file. Each variable should include a name, type, and default value. These variables will be used by other Terraform files later in the project.
 
-Edit the `/usercode/variables.tf` and define variables for the following resources:
+Edit the `variables.tf` and define variables for the following resources:
 - `project_id`: This defines the name of the GCP billing project inside which the resources will be deployed.
 - `region`: The region determines where the cluster and deployed services will be run.
 - `state_bucket`: This is the name of the bucket that will store the state of the infrastructure.
@@ -162,7 +162,7 @@ Edit the `/usercode/variables.tf` and define variables for the following resourc
 <details>
 <summary>💡 Hint</summary>
 
-Open `/usercode/variables.tf` and define each variable using the syntax:
+Open `variables.tf` and define each variable using the syntax:
 ```hcl
 variable "variable_name" {
   type    = type_here
@@ -175,7 +175,7 @@ Choose appropriate types: `string` for names/regions/machine types, `number` for
 <details>
 <summary>🛠️ Solution</summary>
 
-Write the following content into `/usercode/variables.tf`:
+Write the following content into `variables.tf`:
 ```hcl
 variable "project_id" {
   type    = string
@@ -234,7 +234,7 @@ variable "preemptible" {
 ### Task 5: Configure Output for Terraform
 In Terraform, `output.tf` is another commonly used file that defines output values for your infrastructure code. It’s used to define output variables that expose specific information or computed results from your Terraform configuration. These output variables can represent information about the provisioned infrastructure, such as IP addresses, URLs, resource IDs, or any other relevant data after Terraform applies the configuration.
 
-In this task, define the output variables by specifying their names and values in the `/usercode/output.tf` file. To complete this task, define the following output variables:
+In this task, define the output variables by specifying their names and values in the `output.tf` file. To complete this task, define the following output variables:
 - `project_id`: This is the name of the project.
 - `state_bucket`: This represents the name of the storage bucket that will store the state of the infrastructure.
 - `cluster_name`: This represents the name of the deployed cluster.
@@ -244,7 +244,7 @@ In this task, define the output variables by specifying their names and values i
 <details>
 <summary>💡 Hint</summary>
 
-Open `/usercode/output.tf` and use the following block structure for each output:
+Open `output.tf` and use the following block structure for each output:
 ```hcl
 output "output_name" {
   value = var.variable_name
@@ -256,7 +256,7 @@ Refer back to the variables you defined in Task 4.
 <details>
 <summary>🛠️ Solution</summary>
 
-Write the following content into `/usercode/output.tf`:
+Write the following content into `output.tf`:
 ```hcl
 output "project_id" {
   value = var.project_id
@@ -287,7 +287,7 @@ In Terraform, the provider is responsible for managing and interacting with spec
 
 Each provider is implemented as a plugin that extends Terraform’s capabilities to work with a particular cloud provider, infrastructure platform, or external service. These plugins are usually distributed as separate binaries or libraries and must be installed and configured in your Terraform environment.
 
-In this task, you’ll write the provider configuration for GCP in the `/usercode/main.tf` file placed in the `usercode/` directory. To complete this task, write the provider block that includes the following details:
+In this task, you’ll write the provider configuration for GCP in the `main.tf` file placed in your project root directory. To complete this task, write the provider block that includes the following details:
 - Authentication credentials
 - Region
 - Project ID
@@ -295,16 +295,16 @@ In this task, you’ll write the provider configuration for GCP in the `/usercod
 <details>
 <summary>💡 Hint</summary>
 
-Write a `provider "google"` block inside `/usercode/main.tf`. Specify `credentials = file("credentials.json")` (using the key file generated in Task 3) and reference the variables `var.project_id` and `var.region`.
+Write a `provider "google"` block inside `main.tf`. Specify `credentials = file("credentials.json")` (using the key file generated in Task 3) and reference the variables `var.project_id` and `var.region`.
 </details>
 
 <details>
 <summary>🛠️ Solution</summary>
 
-Add the following provider block to `/usercode/main.tf`:
+Add the following provider block to `main.tf`:
 ```hcl
 provider "google" {
-  credentials = file("/usercode/credentials.json")
+  credentials = file("credentials.json")
   project     = var.project_id
   region      = var.region
 }
@@ -320,20 +320,19 @@ The `terraform init` command prepares your project for use with Terraform by set
 
 On the other hand, `terraform apply` is used to apply the changes defined in your Terraform configuration to your infrastructure. It prompts you to review and approve the execution plan to ensure that it aligns with your intentions and applies the changes to your infrastructure, creating or updating resources as specified in the plan. You should run `terraform apply` when you want to create, modify, or delete resources in your infrastructure according to your Terraform configuration.
 
-In Task 6, we defined one resource, i.e., provider in the `/usercode/main.tf` configuration file. In this task, initialize and set up the provider.
+In Task 6, we defined one resource, i.e., provider in the `main.tf` configuration file. In this task, initialize and set up the provider.
 
 <details>
 <summary>💡 Hint</summary>
 
-Run the initialization command from inside the `/usercode` directory. Once initialized, run the apply command to register the provider configuration.
+Run the initialization command from inside your project root directory. Once initialized, run the apply command to register the provider configuration.
 </details>
 
 <details>
 <summary>🛠️ Solution</summary>
 
-Execute the following commands in the terminal:
+Execute the following commands in the terminal from your project root:
 ```bash
-cd /usercode
 terraform init
 terraform apply
 ```
@@ -345,7 +344,7 @@ Since you only configured the provider block and no resource blocks yet, `terraf
 ### Task 8: Set Up a Basic Storage Bucket on GCP
 In Terraform, a storage bucket such as Google Cloud Storage (GCS) is used to securely store Terraform state files to track the current state of your infrastructure and is essential for managing resources. Storage buckets can also serve as repositories for various data types, including configuration files, backups, logs, and data objects needed by your infrastructure or applications.
 
-Since the storage bucket is part of the infrastructure, it will be defined inside the `/usercode/main.tf` file.
+Since the storage bucket is part of the infrastructure, it will be defined inside the `main.tf` file.
 
 To complete this task, perform the following steps:
 1. Define a state bucket with the resource `google_storage_bucket` named `"state"`, which uses the following parameters:
@@ -367,7 +366,7 @@ Reference the variables `var.state_bucket`, `var.region`, and `var.project_id` i
 <details>
 <summary>🛠️ Solution</summary>
 
-1. Append the following block to `/usercode/main.tf`:
+1. Append the following block to `main.tf`:
 ```hcl
 resource "google_storage_bucket" "state" {
   name          = var.state_bucket
@@ -411,13 +410,13 @@ Define a `terraform` block with a nested `backend "gcs"` block. Note that variab
 <details>
 <summary>🛠️ Solution</summary>
 
-1. Add the backend configuration to `/usercode/main.tf` (normally placed at the top of the file):
+1. Add the backend configuration to `main.tf` (normally placed at the top of the file):
 ```hcl
 terraform {
   backend "gcs" {
     bucket      = "my-unique-tf-state-bucket-99" # MUST be the literal name used in var.state_bucket
     prefix      = "terraform/state"
-    credentials = "/usercode/credentials.json"
+    credentials = "credentials.json"
   }
 }
 ```
@@ -461,7 +460,7 @@ gcloud services enable container.googleapis.com --project=my-terraform-gcp-proje
 gcloud container get-server-config --region=us-east1 --project=my-terraform-gcp-project
 ```
 
-3. Add the GKE cluster resource to `/usercode/main.tf`:
+3. Add the GKE cluster resource to `main.tf`:
 ```hcl
 resource "google_container_cluster" "primary" {
   name     = var.cluster_name
@@ -504,7 +503,7 @@ Define a `google_container_node_pool` named `"primary_nodes"`. Link it to the cl
 <details>
 <summary>🛠️ Solution</summary>
 
-1. Add the node pool resource to `/usercode/main.tf`:
+1. Add the node pool resource to `main.tf`:
 ```hcl
 resource "google_container_node_pool" "primary_nodes" {
   name       = "primary-nodes"
@@ -556,7 +555,7 @@ In this task, you’ll establish a connection to the cluster. To complete this t
 <details>
 <summary>💡 Hint</summary>
 
-Set `export KUBECONFIG=/usercode/kubeconfig`. Use `gcloud container clusters get-credentials` to fetch the context. Create a clusterrolebinding using `kubectl create clusterrolebinding` mapping the user to cluster-admin. List nodes using `kubectl get nodes`.
+Set `export KUBECONFIG=./kubeconfig`. Use `gcloud container clusters get-credentials` to fetch the context. Create a clusterrolebinding using `kubectl create clusterrolebinding` mapping the user to cluster-admin. List nodes using `kubectl get nodes`.
 </details>
 
 <details>
@@ -565,7 +564,7 @@ Set `export KUBECONFIG=/usercode/kubeconfig`. Use `gcloud container clusters get
 Run the following commands in the terminal:
 ```bash
 # 1. Set the KUBECONFIG path
-export KUBECONFIG=/usercode/kubeconfig
+export KUBECONFIG=./kubeconfig
 
 # 2. Get GKE cluster credentials
 gcloud container clusters get-credentials my-gke-cluster \
@@ -603,7 +602,7 @@ Declare `google_artifact_registry_repository` with `format = "DOCKER"`. Use `goo
 <details>
 <summary>🛠️ Solution</summary>
 
-1. Add the Artifact Registry and IAM binding resources to `/usercode/main.tf`:
+1. Add the Artifact Registry and IAM binding resources to `main.tf`:
 ```hcl
 resource "google_artifact_registry_repository" "default" {
   project       = var.project_id
@@ -695,7 +694,7 @@ Create a `google_project_service` resource block with `service = "run.googleapis
 <details>
 <summary>🛠️ Solution</summary>
 
-1. Add the following block to `/usercode/main.tf`:
+1. Add the following block to `main.tf`:
 ```hcl
 resource "google_project_service" "run_api" {
   project = var.project_id
@@ -734,7 +733,7 @@ Then bind it using the `google_cloud_run_service_iam_policy` resource mapping th
 <details>
 <summary>🛠️ Solution</summary>
 
-1. Add the following blocks to `/usercode/main.tf`:
+1. Add the following blocks to `main.tf`:
 ```hcl
 # Cloud Run Service configuration
 resource "google_cloud_run_service" "app" {
@@ -792,13 +791,13 @@ Now that you’ve deployed the web service, it’s time to locate the running ap
 <details>
 <summary>💡 Hint</summary>
 
-Define a new output in `/usercode/output.tf` named `service_url`. The value should reference `google_cloud_run_service.app.status[0].url`.
+Define a new output in `output.tf` named `service_url`. The value should reference `google_cloud_run_service.app.status[0].url`.
 </details>
 
 <details>
 <summary>🛠️ Solution</summary>
 
-1. Open `/usercode/output.tf` and append:
+1. Open `output.tf` and append:
 ```hcl
 output "service_url" {
   value       = google_cloud_run_service.app.status[0].url
@@ -826,7 +825,7 @@ To complete this task, perform the following operations:
 <details>
 <summary>💡 Hint</summary>
 
-Use `terraform destroy` to tear down all resources managed by Terraform in `/usercode`. Then, delete the GCP project using the `gcloud projects delete` command to ensure no orphan billing resources remain.
+Use `terraform destroy` to tear down all resources managed by Terraform from your project root. Then, delete the GCP project using the `gcloud projects delete` command to ensure no orphan billing resources remain.
 </details>
 
 <details>
